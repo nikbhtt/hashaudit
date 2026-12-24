@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hashaudit"
+version = "0.1.0"
+description = "Audit a user-table export for weak, legacy and shared password hashes and get a per-user rehash or reset plan"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Nikhil Bhatt"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+hashaudit = "hashaudit.cli:main"
+
+[tool.setuptools]
+packages = ["hashaudit"]
