@@ -1,0 +1,23 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Audit the sample export (must find critical issues and exit 1)
+        run: |
+          python examples/make_export.py examples/out/users.csv
+          set +e
+          hashaudit examples/out/users.csv --md report.md --plan plan.csv
+          test $? -eq 1 || exit 1
+          set -e
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
